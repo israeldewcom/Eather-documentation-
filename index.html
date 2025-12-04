@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER AI Accounting - Documentation & Licensing</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Prism for code highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --dark-bg: #0f172a;
+            --darker-bg: #020617;
+            --accent: #8b5cf6;
+            --accent-hover: #7c3aed;
+        }
+        
+        body {
+            background: var(--dark-bg);
+            color: #e2e8f0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--darker-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 5px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95)), 
+                        url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-link {
+            color: #cbd5e1 !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        /* Cards */
+        .feature-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        /* Buttons */
+        .btn-gradient {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-gradient:hover::before {
+            left: 100%;
+        }
+        
+        /* Code Blocks */
+        .code-block {
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--success-gradient);
+        }
+        
+        /* Pricing Cards */
+        .pricing-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--accent);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.popular::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Animations */
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Model Visualizations */
+        .model-visualization {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .neuron {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--accent);
+        }
+        
+        .connection {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            transform-origin: left center;
+        }
+        
+        /* Interactive Components */
+        .interactive-diagram {
+            position: relative;
+            min-height: 400px;
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .component-node {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+        
+        .component-node:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+        }
+        
+        /* Documentation Sidebar */
+        .doc-sidebar {
+            position: sticky;
+            top: 100px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 15px;
+            padding: 1.5rem;
+            height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+        
+        .doc-sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        /* License Toggle */
+        .license-toggle {
+            display: flex;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 50px;
+            padding: 5px;
+            margin: 2rem 0;
+        }
+        
+        .license-option {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .license-option.active {
+            background: var(--primary-gradient);
+            color: white;
+        }
+        
+        /* Tooltip Custom */
+        .custom-tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .custom-tooltip .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background: rgba(15, 23, 42, 0.95);
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1000;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            border: 1px solid var(--accent);
+        }
+        
+        .custom-tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            width: 50px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            width: 21px;
+            height: 21px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle.dark::after {
+            transform: translateX(25px);
+        }
+        
+        /* Response Grid */
+        .response-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .response-item {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .response-item:hover {
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateY(-5px);
+        }
+        
+        /* Progress Visualization */
+        .progress-ring {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+        
+        .progress-ring-circle {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        .progress-ring-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 8;
+        }
+        
+        .progress-ring-fill {
+            fill: none;
+            stroke: url(#gradient);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 314;
+            stroke-dashoffset: 314;
+            transition: stroke-dashoffset 1s ease;
+        }
+        
+        /* Chat Interface */
+        .chat-interface {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+        
+        .message {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            max-width: 80%;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .message.ai {
+            background: rgba(139, 92, 246, 0.2);
+            margin-right: auto;
+        }
+        
+        .message.user {
+            background: rgba(99, 102, 241, 0.2);
+            margin-left: auto;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(2, 6, 23, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            
+            .doc-sidebar {
+                position: static;
+                height: auto;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; font-size: 1.5rem;">AETHER</span>
+                <small class="text-muted">AI Accounting</small>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Documentation
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#getting-started">Getting Started</a></li>
+                            <li><a class="dropdown-item" href="#installation">Installation</a></li>
+                            <li><a class="dropdown-item" href="#api">API Reference</a></li>
+                            <li><a class="dropdown-item" href="#tutorials">Tutorials</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#models">AI Models</a></li>
+                            <li><a class="dropdown-item" href="#integrations">Integrations</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#licensing">Licensing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#support">Support</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#playground">Playground</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <div class="theme-toggle me-3" id="themeToggle"></div>
+                    <a href="#pricing" class="btn btn-gradient me-2">Get Started</a>
+                    <a href="https://github.com/aether-ai" target="_blank" class="btn btn-outline-light">
+                        <i class="bi bi-github"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h1 class="display-1 fw-bold mb-4 animate__animated animate__fadeInDown">
+                        <span style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            AETHER
+                        </span>
+                        <br>
+                        AI Accounting Platform
+                    </h1>
+                    <p class="lead mb-4 animate__animated animate__fadeInUp animate__delay-1s">
+                        Complete documentation, licensing, and tools for the world's most advanced AI-powered accounting platform.
+                        Enterprise-ready with full source code, comprehensive APIs, and cutting-edge machine learning models.
+                    </p>
+                    <div class="d-flex gap-3 animate__animated animate__fadeInUp animate__delay-2s">
+                        <a href="#documentation" class="btn btn-gradient btn-lg">
+                            <i class="bi bi-book me-2"></i>Read Docs
+                        </a>
+                        <a href="#playground" class="btn btn-outline-light btn-lg">
+                            <i class="bi bi-terminal me-2"></i>Try Live Demo
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="row mt-5 pt-5">
+                        <div class="col-md-3 col-6 text-center">
+                            <h3 class="fw-bold">98.7%</h3>
+                            <p class="text-muted">AI Accuracy</p>
+                        </div>
+                        <div class="col-md-3 col-6 text-center">
+                            <h3 class="fw-bold">24/7</h3>
+                            <p class="text-muted">Real-time Processing</p>
+                        </div>
+                        <div class="col-md-3 col-6 text-center">
+                            <h3 class="fw-bold">11k+</h3>
+                            <p class="text-muted">Bank Integrations</p>
+                        </div>
+                        <div class="col-md-3 col-6 text-center">
+                            <h3 class="fw-bold">99.9%</h3>
+                            <p class="text-muted">Uptime SLA</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="model-visualization mt-5 mt-lg-0 float">
+                        <div id="neuronNetwork"></div>
+                        <div class="text-center mt-4">
+                            <h5 class="mb-3">Live AI Model Visualization</h5>
+                            <div class="progress" style="height: 8px; background: rgba(255,255,255,0.1);">
+                                <div class="progress-bar" id="modelProgress" style="background: var(--primary-gradient); width: 0%"></div>
+                            </div>
+                            <small class="text-muted mt-2 d-block">Active Neural Network Processing</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation Sections -->
+    <section id="documentation" class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-lg-3">
+                    <div class="doc-sidebar">
+                        <h5 class="mb-4">Documentation</h5>
+                        <nav class="nav flex-column">
+                            <a class="nav-link active" href="#getting-started">
+                                <i class="bi bi-rocket-takeoff me-2"></i>Getting Started
+                            </a>
+                            <a class="nav-link" href="#installation">
+                                <i class="bi bi-download me-2"></i>Installation
+                            </a>
+                            <a class="nav-link" href="#configuration">
+                                <i class="bi bi-gear me-2"></i>Configuration
+                            </a>
+                            <a class="nav-link" href="#api-reference">
+                                <i class="bi bi-code-slash me-2"></i>API Reference
+                            </a>
+                            <a class="nav-link" href="#models">
+                                <i class="bi bi-cpu me-2"></i>AI Models
+                            </a>
+                            <a class="nav-link" href="#deployment">
+                                <i class="bi bi-cloud-upload me-2"></i>Deployment
+                            </a>
+                            <a class="nav-link" href="#security">
+                                <i class="bi bi-shield-check me-2"></i>Security
+                            </a>
+                            <a class="nav-link" href="#troubleshooting">
+                                <i class="bi bi-wrench me-2"></i>Troubleshooting
+                            </a>
+                        </nav>
+                        
+                        <hr class="my-4">
+                        
+                        <h6 class="mb-3">Quick Links</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="#quick-start" class="badge bg-primary">Quick Start</a>
+                            <a href="#docker" class="badge bg-info">Docker</a>
+                            <a href="#kubernetes" class="badge bg-success">Kubernetes</a>
+                            <a href="#examples" class="badge bg-warning">Examples</a>
+                            <a href="#faq" class="badge bg-danger">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="col-lg-9">
+                    <!-- Getting Started -->
+                    <section id="getting-started" data-aos="fade-up">
+                        <h2 class="mb-4">
+                            <i class="bi bi-rocket-takeoff me-2"></i>Getting Started
+                        </h2>
+                        
+                        <div class="alert alert-primary d-flex align-items-center">
+                            <i class="bi bi-info-circle fs-4 me-3"></i>
+                            <div>
+                                <strong>Welcome to AETHER!</strong> This guide will help you get up and running in under 10 minutes.
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-4">
+                                <div class="feature-card">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="bg-primary bg-gradient rounded-circle p-3 me-3">
+                                            <i class="bi bi-cloud-arrow-down fs-4"></i>
+                                        </div>
+                                        <h5 class="mb-0">Quick Installation</h5>
+                                    </div>
+                                    <p>Deploy with Docker or install manually. Includes all dependencies.</p>
+                                    <pre class="code-block"><code class="language-bash"># Docker
+docker-compose up -d
+
+# Manual
+pip install -r requirements.txt</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="feature-card">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="bg-success bg-gradient rounded-circle p-3 me-3">
+                                            <i class="bi bi-gear fs-4"></i>
+                                        </div>
+                                        <h5 class="mb-0">Configuration</h5>
+                                    </div>
+                                    <p>Set up environment variables and connect your services.</p>
+                                    <pre class="code-block"><code class="language-bash"># .env file
+DATABASE_URL=postgresql://...
+OPENAI_API_KEY=sk-...
+PLAID_CLIENT_ID=...</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h4 class="mt-5 mb-3">Quick Start Video</h4>
+                        <div class="ratio ratio-16x9 mb-5">
+                            <div class="bg-dark rounded d-flex align-items-center justify-content-center">
+                                <i class="bi bi-play-circle fs-1 text-primary"></i>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Interactive Architecture Diagram -->
+                    <section id="architecture" class="mt-5" data-aos="fade-up">
+                        <h3 class="mb-4">System Architecture</h3>
+                        <p class="mb-4">Click on components to learn more about each system module:</p>
+                        
+                        <div class="interactive-diagram mb-5" id="architectureDiagram">
+                            <div class="component-node" style="top: 20%; left: 10%;" data-component="frontend">
+                                <div class="text-center">
+                                    <i class="bi bi-window-sidebar fs-2 mb-2 d-block"></i>
+                                    Frontend
+                                </div>
+                            </div>
+                            <div class="component-node" style="top: 20%; left: 40%;" data-component="api">
+                                <div class="text-center">
+                                    <i class="bi bi-server fs-2 mb-2 d-block"></i>
+                                    API Gateway
+                                </div>
+                            </div>
+                            <div class="component-node" style="top: 20%; left: 70%;" data-component="ai">
+                                <div class="text-center">
+                                    <i class="bi bi-cpu fs-2 mb-2 d-block"></i>
+                                    AI Services
+                                </div>
+                            </div>
+                            <div class="component-node" style="top: 60%; left: 10%;" data-component="database">
+                                <div class="text-center">
+                                    <i class="bi bi-database fs-2 mb-2 d-block"></i>
+                                    PostgreSQL
+                                </div>
+                            </div>
+                            <div class="component-node" style="top: 60%; left: 40%;" data-component="cache">
+                                <div class="text-center">
+                                    <i class="bi bi-lightning-charge fs-2 mb-2 d-block"></i>
+                                    Redis Cache
+                                </div>
+                            </div>
+                            <div class="component-node" style="top: 60%; left: 70%;" data-component="storage">
+                                <div class="text-center">
+                                    <i class="bi bi-hdd fs-2 mb-2 d-block"></i>
+                                    S3 Storage
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Component Details -->
+                        <div class="row" id="componentDetails">
+                            <div class="col-12">
+                                <div class="feature-card">
+                                    <h5>Select a component to see details</h5>
+                                    <p class="text-muted">Click on any component in the diagram above</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- API Reference -->
+                    <section id="api-reference" class="mt-5" data-aos="fade-up">
+                        <h3 class="mb-4">API Reference</h3>
+                        
+                        <div class="license-toggle mb-4">
+                            <div class="license-option active" data-endpoint="transactions">Transactions</div>
+                            <div class="license-option" data-endpoint="documents">Documents</div>
+                            <div class="license-option" data-endpoint="ai">AI Services</div>
+                            <div class="license-option" data-endpoint="analytics">Analytics</div>
+                        </div>
+                        
+                        <div id="apiEndpoints">
+                            <div class="endpoint-section" data-endpoint="transactions">
+                                <h5>Transactions API</h5>
+                                <pre class="code-block"><code class="language-javascript">// Get all transactions
+GET /api/v1/transactions
+
+// Create a transaction
+POST /api/v1/transactions
+{
+  "amount": 99.99,
+  "description": "Software subscription",
+  "category": "subscriptions",
+  "date": "2024-01-15"
+}
+
+// Categorize with AI
+POST /api/v1/transactions/{id}/categorize
+{
+  "use_ai": true
+}</code></pre>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Licensing Section -->
+    <section id="licensing" class="py-5 bg-darker">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-4 fw-bold mb-3">Licensing & Pricing</h2>
+                <p class="lead">Choose the perfect plan for your business needs</p>
+            </div>
+            
+            <!-- License Tabs -->
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8">
+                    <div class="license-toggle">
+                        <div class="license-option active" data-license="open-source">Open Source (MIT)</div>
+                        <div class="license-option" data-license="commercial">Commercial License</div>
+                        <div class="license-option" data-license="enterprise">Enterprise</div>
+                        <div class="license-option" data-license="custom">Custom</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- License Content -->
+            <div id="licenseContent">
+                <div class="license-section" data-license="open-source">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6" data-aos="fade-right">
+                            <h3>MIT License</h3>
+                            <p class="lead">Free for personal and commercial use</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Full source code access</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Modify and distribute</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Use in commercial projects</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Community support</li>
+                                <li class="mb-2"><i class="bi bi-x-circle text-danger me-2"></i> No official support</li>
+                                <li class="mb-2"><i class="bi bi-x-circle text-danger me-2"></i> No SLA guarantees</li>
+                            </ul>
+                            <a href="#pricing" class="btn btn-gradient mt-3">View Pricing</a>
+                        </div>
+                        <div class="col-lg-6" data-aos="fade-left">
+                            <pre class="code-block"><code class="language-text">MIT License
+
+Copyright (c) 2024 AETHER AI Accounting
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software...
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND...</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pricing Cards -->
+            <div class="row mt-5" id="pricing">
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="pricing-card">
+                        <h5 class="text-center">Starter</h5>
+                        <div class="text-center my-4">
+                            <span class="display-4 fw-bold">$49</span>
+                            <span class="text-muted">/month</span>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Up to 1,000 transactions</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Basic AI categorization</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Email support</li>
+                            <li class="mb-2"><i class="bi bi-x text-danger me-2"></i> Advanced analytics</li>
+                            <li class="mb-2"><i class="bi bi-x text-danger me-2"></i> API access</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100">Get Started</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pricing-card">
+                        <h5 class="text-center">Professional</h5>
+                        <div class="text-center my-4">
+                            <span class="display-4 fw-bold">$149</span>
+                            <span class="text-muted">/month</span>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Up to 10,000 transactions</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Advanced AI features</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Full API access</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Priority support</li>
+                            <li class="mb-2"><i class="bi bi-x text-danger me-2"></i> Custom models</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100">Get Started</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-card popular">
+                        <h5 class="text-center">Business</h5>
+                        <div class="text-center my-4">
+                            <span class="display-4 fw-bold">$349</span>
+                            <span class="text-muted">/month</span>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Unlimited transactions</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Custom AI models</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> White-label option</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> 24/7 phone support</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> SLA guarantee</li>
+                        </ul>
+                        <button class="btn btn-gradient w-100">Get Started</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="pricing-card">
+                        <h5 class="text-center">Enterprise</h5>
+                        <div class="text-center my-4">
+                            <span class="display-4 fw-bold">Custom</span>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Everything in Business</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> On-premise deployment</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Dedicated support team</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Custom development</li>
+                            <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Security audit</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Models Section -->
+    <section id="models" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-4 fw-bold mb-3">AI Models & Capabilities</h2>
+                <p class="lead">Cutting-edge machine learning models for financial intelligence</p>
+            </div>
+            
+            <!-- Model Progress Visualization -->
+            <div class="row mb-5">
+                <div class="col-md-8 mx-auto">
+                    <div class="response-grid">
+                        <div class="response-item" data-model="categorization">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="mb-0">Transaction Categorization</h6>
+                                <span class="badge bg-success">98.7%</span>
+                            </div>
+                            <div class="progress" style="height: 6px; background: rgba(255,255,255,0.1);">
+                                <div class="progress-bar" style="width: 98.7%; background: var(--success-gradient);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="response-item" data-model="anomaly">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="mb-0">Anomaly Detection</h6>
+                                <span class="badge bg-warning">96.2%</span>
+                            </div>
+                            <div class="progress" style="height: 6px; background: rgba(255,255,255,0.1);">
+                                <div class="progress-bar" style="width: 96.2%; background: var(--secondary-gradient);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="response-item" data-model="forecast">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="mb-0">Cash Flow Forecast</h6>
+                                <span class="badge bg-info">94.5%</span>
+                            </div>
+                            <div class="progress" style="height: 6px; background: rgba(255,255,255,0.1);">
+                                <div class="progress-bar" style="width: 94.5%; background: var(--primary-gradient);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="response-item" data-model="tax">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="mb-0">Tax Optimization</h6>
+                                <span class="badge bg-danger">92.8%</span>
+                            </div>
+                            <div class="progress" style="height: 6px; background: rgba(255,255,255,0.1);">
+                                <div class="progress-bar" style="width: 92.8%; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Model Details -->
+            <div class="row">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <div class="feature-card">
+                        <h4>Ensemble AI Architecture</h4>
+                        <p class="text-muted">Combines multiple AI providers for maximum accuracy</p>
+                        
+                        <div class="progress-ring mx-auto my-4">
+                            <svg width="120" height="120">
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="progress-ring-bg" cx="60" cy="60" r="50"/>
+                                <circle class="progress-ring-fill" cx="60" cy="60" r="50"/>
+                            </svg>
+                            <div class="text-center mt-3">
+                                <h3 class="fw-bold">98.7%</h3>
+                                <small>Overall Accuracy</small>
+                            </div>
+                        </div>
+                        
+                        <div class="row text-center mt-4">
+                            <div class="col-3">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-3 d-inline-block">
+                                    <i class="bi bi-robot fs-4"></i>
+                                </div>
+                                <small class="d-block mt-2">OpenAI</small>
+                            </div>
+                            <div class="col-3">
+                                <div class="bg-info bg-opacity-10 rounded-circle p-3 d-inline-block">
+                                    <i class="bi bi-cpu fs-4"></i>
+                                </div>
+                                <small class="d-block mt-2">Anthropic</small>
+                            </div>
+                            <div class="col-3">
+                                <div class="bg-success bg-opacity-10 rounded-circle p-3 d-inline-block">
+                                    <i class="bi bi-lightning-charge fs-4"></i>
+                                </div>
+                                <small class="d-block mt-2">Cohere</small>
+                            </div>
+                            <div class="col-3">
+                                <div class="bg-warning bg-opacity-10 rounded-circle p-3 d-inline-block">
+                                    <i class="bi bi-gear fs-4"></i>
+                                </div>
+                                <small class="d-block mt-2">Local ML</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4" data-aos="fade-left">
+                    <div class="feature-card">
+                        <h4>Training & Optimization</h4>
+                        <p class="text-muted">Continuously improving models with new data</p>
+                        
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Training Data Size</span>
+                                <span>2.4M samples</span>
+                            </div>
+                            <div class="progress mb-4" style="height: 8px;">
+                                <div class="progress-bar" style="width: 85%; background: var(--primary-gradient);"></div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Model Performance</span>
+                                <span>98.7%</span>
+                            </div>
+                            <div class="progress mb-4" style="height: 8px;">
+                                <div class="progress-bar" style="width: 98.7%; background: var(--success-gradient);"></div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Inference Speed</span>
+                                <span>45ms</span>
+                            </div>
+                            <div class="progress mb-4" style="height: 8px;">
+                                <div class="progress-bar" style="width: 95%; background: var(--secondary-gradient);"></div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Cost Efficiency</span>
+                                <span>72% savings</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar" style="width: 72%; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Playground -->
+    <section id="playground" class="py-5 bg-darker">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-4 fw-bold mb-3">Interactive Playground</h2>
+                <p class="lead">Try our AI models in real-time</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <div class="chat-interface">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai">
+                                <strong>AETHER AI:</strong> Hello! I'm your AI accounting assistant. Try asking me to categorize a transaction or detect anomalies.
+                            </div>
+                            <div class="message user">
+                                <strong>You:</strong> Categorize "Starbucks $12.50"
+                            </div>
+                            <div class="message ai">
+                                <strong>AETHER AI:</strong> Based on the transaction, I categorize this as:<br>
+                                • <strong>Category:</strong> Meals & Entertainment<br>
+                                • <strong>Subcategory:</strong> Coffee Meeting<br>
+                                • <strong>Tax Deductible:</strong> 50%<br>
+                                • <strong>Confidence:</strong> 92%
+                            </div>
+                        </div>
+                        
+                        <div class="p-3 border-top">
+                            <div class="input-group">
+                                <input type="text" class="form-control bg-dark border-dark text-white" placeholder="Ask the AI..." id="chatInput">
+                                <button class="btn btn-primary" id="sendMessage">
+                                    <i class="bi bi-send"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted mt-2 d-block">Examples: "Categorize Amazon $149", "Detect anomalies", "Forecast cash flow"</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4" data-aos="fade-left">
+                    <div class="feature-card h-100">
+                        <h4>API Playground</h4>
+                        <p class="text-muted mb-4">Test API endpoints directly from your browser</p>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Endpoint</label>
+                            <select class="form-select bg-dark border-dark text-white" id="endpointSelect">
+                                <option value="/api/v1/ai/categorize">POST /ai/categorize</option>
+                                <option value="/api/v1/transactions">GET /transactions</option>
+                                <option value="/api/v1/ai/anomalies">GET /ai/anomalies</option>
+                                <option value="/api/v1/ai/forecast">POST /ai/forecast</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Request Body (JSON)</label>
+                            <textarea class="form-control bg-dark border-dark text-white" rows="6" id="requestBody">{
+  "text": "Starbucks coffee meeting with client",
+  "amount": 12.50,
+  "date": "2024-01-15"
+}</textarea>
+                        </div>
+                        
+                        <button class="btn btn-gradient w-100 mb-3" id="sendRequest">
+                            <i class="bi bi-play-circle me-2"></i>Send Request
+                        </button>
+                        
+                        <div class="mt-4">
+                            <label class="form-label">Response</label>
+                            <pre class="code-block"><code class="language-json" id="apiResponse">{
+  "status": "waiting_for_request"
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <span style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800;">AETHER</span>
+                    </h4>
+                    <p class="text-muted">The world's most advanced AI-powered accounting platform. Enterprise-ready with cutting-edge machine learning.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-muted"><i class="bi bi-github fs-5"></i></a>
+                        <a href="#" class="text-muted"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-muted"><i class="bi bi-linkedin fs-5"></i></a>
+                        <a href="#" class="text-muted"><i class="bi bi-discord fs-5"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">Product</h5>
+                    <div class="footer-links d-flex flex-column">
+                        <a href="#features" class="mb-2">Features</a>
+                        <a href="#pricing" class="mb-2">Pricing</a>
+                        <a href="#documentation" class="mb-2">Documentation</a>
+                        <a href="#api" class="mb-2">API</a>
+                        <a href="#status" class="mb-2">Status</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">Company</h5>
+                    <div class="footer-links d-flex flex-column">
+                        <a href="#about" class="mb-2">About</a>
+                        <a href="#blog" class="mb-2">Blog</a>
+                        <a href="#careers" class="mb-2">Careers</a>
+                        <a href="#contact" class="mb-2">Contact</a>
+                        <a href="#press" class="mb-2">Press</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">Legal</h5>
+                    <div class="footer-links d-flex flex-column">
+                        <a href="#privacy" class="mb-2">Privacy Policy</a>
+                        <a href="#terms" class="mb-2">Terms of Service</a>
+                        <a href="#licensing" class="mb-2">Licensing</a>
+                        <a href="#security" class="mb-2">Security</a>
+                        <a href="#compliance" class="mb-2">Compliance</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">Support</h5>
+                    <div class="footer-links d-flex flex-column">
+                        <a href="#help" class="mb-2">Help Center</a>
+                        <a href="#community" class="mb-2">Community</a>
+                        <a href="#contact" class="mb-2">Contact Us</a>
+                        <a href="#slack" class="mb-2">Slack</a>
+                        <a href="#email" class="mb-2">Email Support</a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-5" style="border-color: rgba(255,255,255,0.1);">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="text-muted mb-0">&copy; 2024 AETHER AI Accounting. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted mb-0">Version 1.0.0 • Last updated: January 15, 2024</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.setAttribute('data-bs-theme', 
+                document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark'
+            );
+            themeToggle.classList.toggle('dark');
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Neuron Network Animation
+        function createNeuronNetwork() {
+            const container = document.getElementById('neuronNetwork');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            // Create neurons
+            for (let i = 0; i < 20; i++) {
+                const neuron = document.createElement('div');
+                neuron.className = 'neuron';
+                neuron.style.left = `${Math.random() * 100}%`;
+                neuron.style.top = `${Math.random() * 100}%`;
+                neuron.style.animationDelay = `${Math.random() * 2}s`;
+                neuron.style.animationDuration = `${1 + Math.random() * 2}s`;
+                container.appendChild(neuron);
+                
+                // Create connections
+                for (let j = 0; j < 3; j++) {
+                    const connection = document.createElement('div');
+                    connection.className = 'connection';
+                    connection.style.left = `${Math.random() * 100}%`;
+                    connection.style.top = `${Math.random() * 100}%`;
+                    connection.style.width = `${20 + Math.random() * 100}px`;
+                    connection.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    connection.style.animationDelay = `${Math.random() * 2}s`;
+                    container.appendChild(connection);
+                }
+            }
+        }
+        
+        // Model progress animation
+        function animateModelProgress() {
+            const progressBar = document.getElementById('modelProgress');
+            if (!progressBar) return;
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 5;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        progressBar.style.width = '0%';
+                        setTimeout(animateModelProgress, 1000);
+                    }, 2000);
+                }
+                progressBar.style.width = `${progress}%`;
+            }, 100);
+        }
+        
+        // Interactive Architecture Diagram
+        const components = {
+            frontend: {
+                title: "Frontend Application",
+                description: "Modern React-based single page application with real-time updates and interactive dashboards.",
+                tech: ["React 18", "TypeScript", "Tailwind CSS", "WebSocket"],
+                status: "Active"
+            },
+            api: {
+                title: "API Gateway",
+                description: "FastAPI-based gateway handling authentication, rate limiting, and request routing.",
+                tech: ["FastAPI", "Python 3.11", "JWT", "Redis"],
+                status: "Active"
+            },
+            ai: {
+                title: "AI Services",
+                description: "Ensemble AI system combining multiple providers and local ML models for financial intelligence.",
+                tech: ["OpenAI", "Anthropic", "Cohere", "Scikit-learn"],
+                status: "Processing"
+            },
+            database: {
+                title: "PostgreSQL Database",
+                description: "Primary relational database with advanced indexing and replication capabilities.",
+                tech: ["PostgreSQL 15", "TimescaleDB", "Logical Replication"],
+                status: "Connected"
+            },
+            cache: {
+                title: "Redis Cache",
+                description: "In-memory data store for session management, caching, and real-time features.",
+                tech: ["Redis 7", "Cluster Mode", "Streams"],
+                status: "Connected"
+            },
+            storage: {
+                title: "S3 Storage",
+                description: "Object storage for documents, receipts, and model artifacts with versioning.",
+                tech: ["AWS S3", "CloudFront", "Lifecycle Policies"],
+                status: "Connected"
+            }
+        };
+        
+        document.querySelectorAll('.component-node').forEach(node => {
+            node.addEventListener('click', () => {
+                const component = node.dataset.component;
+                const details = components[component];
+                
+                const detailsContainer = document.getElementById('componentDetails');
+                detailsContainer.innerHTML = `
+                    <div class="col-12">
+                        <div class="feature-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h4>${details.title}</h4>
+                                <span class="badge bg-${details.status === 'Active' ? 'success' : 'warning'}">${details.status}</span>
+                            </div>
+                            <p>${details.description}</p>
+                            <div class="mt-3">
+                                <h6>Technologies:</h6>
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                    ${details.tech.map(tech => `<span class="badge bg-dark">${tech}</span>`).join('')}
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button class="btn btn-sm btn-outline-primary">View Documentation</button>
+                                <button class="btn btn-sm btn-outline-info ms-2">View Source</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+        
+        // License Toggle
+        document.querySelectorAll('.license-option').forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove active class from all options
+                document.querySelectorAll('.license-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                
+                // Add active class to clicked option
+                option.classList.add('active');
+                
+                // Show corresponding content
+                const license = option.dataset.license;
+                const content = document.getElementById('licenseContent');
+                content.innerHTML = getLicenseContent(license);
+                Prism.highlightAll();
+            });
+        });
+        
+        function getLicenseContent(license) {
+            const contents = {
+                'open-source': `
+                    <div class="license-section" data-license="open-source">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6" data-aos="fade-right">
+                                <h3>MIT License</h3>
+                                <p class="lead">Free for personal and commercial use</p>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Full source code access</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Modify and distribute</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Use in commercial projects</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Community support</li>
+                                    <li class="mb-2"><i class="bi bi-x-circle text-danger me-2"></i> No official support</li>
+                                    <li class="mb-2"><i class="bi bi-x-circle text-danger me-2"></i> No SLA guarantees</li>
+                                </ul>
+                                <a href="#pricing" class="btn btn-gradient mt-3">View Pricing</a>
+                            </div>
+                            <div class="col-lg-6" data-aos="fade-left">
+                                <pre class="code-block"><code class="language-text">MIT License
+
+Copyright (c) 2024 AETHER AI Accounting
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND...</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                'commercial': `
+                    <div class="license-section" data-license="commercial">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6" data-aos="fade-right">
+                                <h3>Commercial License</h3>
+                                <p class="lead">For businesses and organizations</p>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Everything in MIT License</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Official support</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Security updates</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Priority bug fixes</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Commercial use rights</li>
+                                    <li class="mb-2"><i class="bi bi-x-circle text-danger me-2"></i> No white-labeling</li>
+                                </ul>
+                                <a href="#pricing" class="btn btn-gradient mt-3">View Pricing</a>
+                            </div>
+                            <div class="col-lg-6" data-aos="fade-left">
+                                <pre class="code-block"><code class="language-json">{
+  "license": "Commercial",
+  "version": "1.0.0",
+  "terms": {
+    "usage": "Commercial",
+    "users": "Unlimited",
+    "support": "Priority Email",
+    "updates": "12 months included",
+    "sla": "99.5% Uptime",
+    "restrictions": [
+      "No reselling",
+      "No white-labeling",
+      "Attribution required"
+    ]
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                'enterprise': `
+                    <div class="license-section" data-license="enterprise">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6" data-aos="fade-right">
+                                <h3>Enterprise License</h3>
+                                <p class="lead">For large organizations with custom needs</p>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Everything in Commercial</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> White-labeling allowed</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Custom development</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> 24/7 phone support</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> SLA 99.9% guarantee</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> On-premise deployment</li>
+                                </ul>
+                                <a href="#contact" class="btn btn-gradient mt-3">Contact Sales</a>
+                            </div>
+                            <div class="col-lg-6" data-aos="fade-left">
+                                <pre class="code-block"><code class="language-json">{
+  "license": "Enterprise",
+  "version": "1.0.0",
+  "terms": {
+    "usage": "Unlimited",
+    "deployment": ["Cloud", "On-premise", "Hybrid"],
+    "support": "24/7 Premium",
+    "sla": "99.9% Uptime",
+    "customization": "Full access",
+    "training": "Included",
+    "security_audit": "Annual"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                'custom': `
+                    <div class="license-section" data-license="custom">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6" data-aos="fade-right">
+                                <h3>Custom License</h3>
+                                <p class="lead">Tailored solutions for unique requirements</p>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Fully customizable terms</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Source code escrow</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Custom SLAs</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Dedicated support team</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Integration services</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Training & certification</li>
+                                </ul>
+                                <a href="#contact" class="btn btn-gradient mt-3">Request Quote</a>
+                            </div>
+                            <div class="col-lg-6" data-aos="fade-left">
+                                <div class="p-4 text-center">
+                                    <i class="bi bi-gear fs-1 text-primary mb-3"></i>
+                                    <h5>Custom Configuration</h5>
+                                    <p class="text-muted">Contact our sales team to discuss your specific requirements.</p>
+                                    <div class="mt-4">
+                                        <button class="btn btn-outline-primary">Schedule Demo</button>
+                                        <button class="btn btn-primary ms-2">Contact Sales</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            };
+            
+            return contents[license] || contents['open-source'];
+        }
+        
+        // API Endpoint Toggle
+        document.querySelectorAll('.license-option[data-endpoint]').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.license-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                option.classList.add('active');
+                
+                const endpoint = option.dataset.endpoint;
+                const apiEndpoints = document.getElementById('apiEndpoints');
+                
+                const endpoints = {
+                    transactions: `// Get all transactions
+GET /api/v1/transactions
+
+// Create a transaction
+POST /api/v1/transactions
+{
+  "amount": 99.99,
+  "description": "Software subscription",
+  "category": "subscriptions",
+  "date": "2024-01-15"
+}
+
+// Categorize with AI
+POST /api/v1/transactions/{id}/categorize
+{
+  "use_ai": true
+}`,
+                    documents: `// Upload document
+POST /api/v1/documents/upload
+Content-Type: multipart/form-data
+
+// Get documents
+GET /api/v1/documents
+
+// Process document with AI
+POST /api/v1/documents/{id}/process`,
+                    ai: `// Categorize text
+POST /api/v1/ai/categorize
+{
+  "text": "Amazon Web Services monthly bill",
+  "amount": 249.99
+}
+
+// Detect anomalies
+GET /api/v1/ai/anomalies
+
+// Predict cash flow
+POST /api/v1/ai/forecast
+{
+  "months": 6,
+  "include_confidence": true
+}`,
+                    analytics: `// Get financial metrics
+GET /api/v1/analytics/metrics
+
+// Get trends
+GET /api/v1/analytics/trends
+
+// Generate custom report
+POST /api/v1/analytics/custom-report
+{
+  "metrics": ["revenue", "expenses", "profit"],
+  "period": "monthly",
+  "format": "json"
+}`
+                };
+                
+                apiEndpoints.innerHTML = `
+                    <div class="endpoint-section" data-endpoint="${endpoint}">
+                        <h5>${option.textContent} API</h5>
+                        <pre class="code-block"><code class="language-javascript">${endpoints[endpoint]}</code></pre>
+                    </div>
+                `;
+                Prism.highlightAll();
+            });
+        });
+        
+        // Chat Interface
+        const chatInput = document.getElementById('chatInput');
+        const sendMessage = document.getElementById('sendMessage');
+        const chatMessages = document.getElementById('chatMessages');
+        
+        const aiResponses = {
+            'categorize': (text) => {
+                const categories = {
+                    'starbucks': { category: 'Meals & Entertainment', subcategory: 'Coffee Meeting', deductible: 0.5, confidence: 0.92 },
+                    'amazon': { category: 'Office Expenses', subcategory: 'Supplies', deductible: 1.0, confidence: 0.96 },
+                    'uber': { category: 'Travel', subcategory: 'Transportation', deductible: 1.0, confidence: 0.88 },
+                    'zoom': { category: 'Subscriptions', subcategory: 'Software', deductible: 1.0, confidence: 0.94 },
+                    'default': { category: 'Office Expenses', subcategory: 'General', deductible: 1.0, confidence: 0.75 }
+                };
+                
+                let matched = categories.default;
+                for (const [key, value] of Object.entries(categories)) {
+                    if (text.toLowerCase().includes(key)) {
+                        matched = value;
+                        break;
+                    }
+                }
+                
+                return `Based on the transaction, I categorize this as:<br>
+                • <strong>Category:</strong> ${matched.category}<br>
+                • <strong>Subcategory:</strong> ${matched.subcategory}<br>
+                • <strong>Tax Deductible:</strong> ${matched.deductible * 100}%<br>
+                • <strong>Confidence:</strong> ${Math.round(matched.confidence * 100)}%`;
+            },
+            'anomaly': () => {
+                return `I've analyzed your recent transactions and found:<br>
+                • <strong>3 unusual transactions</strong> flagged for review<br>
+                • <strong>1 potential duplicate payment</strong> detected<br>
+                • <strong>All other transactions</strong> appear normal<br><br>
+                Would you like me to show you the details?`;
+            },
+            'forecast': () => {
+                return `Based on your historical data:<br>
+                • <strong>Next month:</strong> Projected revenue $15,200 ± $800<br>
+                • <strong>3-month forecast:</strong> Steady 5% monthly growth<br>
+                • <strong>Cash runway:</strong> 8 months at current burn rate<br>
+                • <strong>Recommendation:</strong> Consider reducing discretionary spend by 15%`;
+            },
+            'default': () => {
+                const responses = [
+                    "I can help with transaction categorization, anomaly detection, cash flow forecasting, and tax optimization.",
+                    "Try asking me to categorize a transaction or detect anomalies in your financial data.",
+                    "I'm trained on millions of financial transactions to provide accurate insights and recommendations."
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+        };
+        
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.innerHTML = `<strong>You:</strong> ${message}`;
+            chatMessages.appendChild(userMsg);
+            
+            // Clear input
+            chatInput.value = '';
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Simulate AI thinking
+            setTimeout(() => {
+                let aiResponse = aiResponses.default();
+                
+                if (message.toLowerCase().includes('categorize')) {
+                    aiResponse = aiResponses.categorize(message);
+                } else if (message.toLowerCase().includes('anomal')) {
+                    aiResponse = aiResponses.anomaly();
+                } else if (message.toLowerCase().includes('forecast') || message.toLowerCase().includes('cash')) {
+                    aiResponse = aiResponses.forecast();
+                }
+                
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'message ai';
+                aiMsg.innerHTML = `<strong>AETHER AI:</strong> ${aiResponse}`;
+                chatMessages.appendChild(aiMsg);
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+        
+        sendMessage.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+        
+        // API Playground
+        const sendRequest = document.getElementById('sendRequest');
+        const apiResponse = document.getElementById('apiResponse');
+        
+        sendRequest.addEventListener('click', () => {
+            const endpoint = document.getElementById('endpointSelect').value;
+            const requestBody = document.getElementById('requestBody').value;
+            
+            // Simulate API response
+            const responses = {
+                '/api/v1/ai/categorize': {
+                    "category": "Office Expenses",
+                    "subcategory": "Software Subscription",
+                    "confidence": 0.96,
+                    "tax_deductible": true,
+                    "suggested_account": "6060 - Software & Subscriptions",
+                    "processing_time": "0.45s",
+                    "model_used": "ensemble_gpt4_claude"
+                },
+                '/api/v1/transactions': {
+                    "data": [
+                        {
+                            "id": "txn_001",
+                            "amount": 99.99,
+                            "description": "AWS Monthly Bill",
+                            "category": "subscriptions",
+                            "date": "2024-01-15",
+                            "status": "processed"
+                        },
+                        {
+                            "id": "txn_002",
+                            "amount": 45.50,
+                            "description": "Team Lunch",
+                            "category": "meals",
+                            "date": "2024-01-14",
+                            "status": "reviewed"
+                        }
+                    ],
+                    "total": 145.49,
+                    "count": 2,
+                    "page": 1,
+                    "has_more": false
+                },
+                '/api/v1/ai/anomalies': {
+                    "anomalies": [
+                        {
+                            "transaction_id": "txn_789",
+                            "amount": 12500.00,
+                            "description": "Consulting Services",
+                            "reason": "Unusually large amount for vendor",
+                            "severity": "high",
+                            "suggested_action": "Verify invoice and approval"
+                        }
+                    ],
+                    "total_checked": 245,
+                    "anomaly_rate": 0.4
+                },
+                '/api/v1/ai/forecast': {
+                    "predictions": [
+                        {
+                            "month": "2024-02",
+                            "revenue": 15200,
+                            "expenses": 9800,
+                            "profit": 5400,
+                            "confidence": 0.85
+                        },
+                        {
+                            "month": "2024-03",
+                            "revenue": 15960,
+                            "expenses": 10290,
+                            "profit": 5670,
+                            "confidence": 0.78
+                        }
+                    ],
+                    "model": "prophet_with_seasonality",
+                    "r_squared": 0.92
+                }
+            };
+            
+            const response = responses[endpoint] || {
+                "error": "Endpoint not found",
+                "available_endpoints": Object.keys(responses)
+            };
+            
+            apiResponse.textContent = JSON.stringify(response, null, 2);
+            Prism.highlightAll();
+        });
+        
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            createNeuronNetwork();
+            animateModelProgress();
+            
+            // Animate progress rings
+            document.querySelectorAll('.progress-ring-fill').forEach(circle => {
+                const radius = 50;
+                const circumference = 2 * Math.PI * radius;
+                const offset = circumference - (98.7 / 100 * circumference);
+                circle.style.strokeDasharray = `${circumference} ${circumference}`;
+                circle.style.strokeDashoffset = circumference;
+                
+                setTimeout(() => {
+                    circle.style.strokeDashoffset = offset;
+                }, 500);
+            });
+            
+            // Tooltip initialization
+            document.querySelectorAll('.custom-tooltip').forEach(tooltip => {
+                tooltip.addEventListener('mouseenter', function() {
+                    const tooltipText = this.querySelector('.tooltip-text');
+                    if (tooltipText) {
+                        tooltipText.style.opacity = '1';
+                        tooltipText.style.visibility = 'visible';
+                    }
+                });
+                
+                tooltip.addEventListener('mouseleave', function() {
+                    const tooltipText = this.querySelector('.tooltip-text');
+                    if (tooltipText) {
+                        tooltipText.style.opacity = '0';
+                        tooltipText.style.visibility = 'hidden';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
